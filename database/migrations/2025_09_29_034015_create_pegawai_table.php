@@ -17,11 +17,6 @@ return new class extends Migration
             $table->string('email', 100)->unique();
             $table->unsignedBigInteger('id_div');
 
-            $table->foreign('id_div')
-                ->references('id_div')
-                ->on('divisi')
-                ->onDelete('cascade');
-
             $table->timestamps();
         });
     }
