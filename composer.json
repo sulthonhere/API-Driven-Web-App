@@ -9,7 +9,8 @@
         "php": "^8.2",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^2.10.1"
+        "laravel/tinker": "^2.10.1",
+        "nuwave/lighthouse": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -55,7 +56,9 @@
         "test": [
             "@php artisan config:clear --ansi",
             "@php artisan test"
-        ]
+        ],
+        "migrate:pg": "php artisan migrate --database=pgsql_laporan --path=database/migrations/pgsql_specific_folder",
+        "migrate:sqlite": "php artisan migrate --database=sqlite_audit --path=database/migrations/sqlite_specific_folder"
     },
     "extra": {
         "laravel": {

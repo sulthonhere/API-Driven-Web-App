@@ -63,6 +63,31 @@ return [
             ]) : [],
         ],
 
+        // 2. PostgreSQL
+        'pgsql_laporan' => [
+            'driver' => 'pgsql',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_PG_HOST', '127.0.0.1'), // Pakai variable env baru
+            'port' => env('DB_PG_PORT', '5432'),
+            'database' => env('DB_PG_DATABASE', 'forge'),
+            'username' => env('DB_PG_USERNAME', 'forge'),
+            'password' => env('DB_PG_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'search_path' => 'public',
+            'sslmode' => 'prefer',
+        ],
+
+        // 3. SQLite (Custom Name: sqlite_audit)
+        'sqlite_audit' => [
+            'driver' => 'sqlite',
+            'url' => env('DATABASE_URL'),
+            'database' => database_path('audit.sqlite'), // File akan disimpan di folder database/
+            'prefix' => '',
+            'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
+        ],
+
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
